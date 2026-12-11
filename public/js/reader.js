@@ -84,6 +84,12 @@ const Reader = (() => {
       body.classList.add('media');
       if (model.src) { const img = document.createElement('img'); img.src = model.src; body.appendChild(img); }
       else if (model.imageId) { body.innerHTML = imgTag(model.imageId); hydrateImages(body); }
+    } else if (model.type === 'gallery') {
+      // Planche de 1 à 4 photos : la grille s'adapte au nombre, chaque photo garde ses proportions
+      const items = (model.items || []).slice(0, 4);
+      body.classList.add('gallery', `g${Math.max(1, items.length)}`);
+      body.innerHTML = `<h2>${e(model.title || '')}</h2><div class="lr-grid">${items.map((it) => `<figure class="lr-fig"><div class="lr-ph">${imgTag(it.imageId)}</div>${it.caption ? `<figcaption>${e(it.caption)}</figcaption>` : ''}</figure>`).join('')}</div>`;
+      hydrateImages(body);
     }
     return p;
   }

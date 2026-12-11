@@ -510,6 +510,26 @@ function ChargesPicker(host, list, onChange) {
 }
 
 // Documents liés (auditions, rapports…)
+// Dossiers de la page Photos / preuves joints au document (data.folders)
+function FolderPicker(host, list) {
+  let items = (list || []).map((f) => ({ id: f.id, title: f.title, count: f.photos ? f.photos.length : f.count }));
+  const render = () => {
+    host.innerHTML = `<div class="chips">${items.map((f, i) => `<span class="chip">${icon('camera')} ${esc(f.title)} <span class="muted">(${Number(f.count) || 0} photo${Number(f.count) > 1 ? 's' : ''})</span><button class="chip-x" data-i="${i}">${icon('x')}</button></span>`).join('')}</div>
+      <div><input class="input" placeholder="Ajouter un dossier de preuves (titre du dossier)…"></div>`;
+    $$('.chip-x', host).forEach((b) => b.onclick = () => { items = items.filter((_, j) => j !== Number(b.dataset.i)); render(); });
+    attachSearch($('input', host), async (q) => {
+      const r = await api('folders:list', { query: q.length >= 2 ? q : '' });
+      return ((r && r.items) || []).slice(0, 12);
+    }, (f) => `<span class="sr-name">${esc(f.title)}</span><span class="sr-sub">${Number(f.count) || 0} photo(s) · ${esc(f.created_by_name || '')} · ${fmtDate(f.created_at)}</span>`, (f) => {
+      if (items.length >= 10) return toast('10 dossiers maximum.', 'error');
+      if (!items.find((x) => x.id === f.id)) items.push({ id: f.id, title: f.title, count: f.count });
+      render();
+    });
+  };
+  render();
+  return { get: () => items.map((f) => f.id) };
+}
+
 function LinksPicker(host, types, list, citizenId) {
   let items = (list || []).map((l) => ({ id: l.id, ref: l.ref, title: l.title, type: l.type }));
   const render = () => {

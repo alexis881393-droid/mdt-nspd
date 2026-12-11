@@ -10,6 +10,7 @@ const WARRANT_KINDS = { arrest: 'Mandat d’arrêt', search: 'Mandat de perquisi
 const SCHEMAS = {
   ticket: { autoTitle: (d) => `Ticket ${d.plate || ''}`.trim(), steps: [[
     { key: 'photos', label: 'Photo (CTRL+V)', type: 'photos', full: true },
+    { key: 'folders', label: 'Dossiers de preuves (Photos / preuves)', type: 'folders', full: true },
     { key: 'date', label: 'Date et heure', type: 'datetime' },
     { key: 'plate', label: 'Plaque', type: 'plate', required: true },
     { key: 'location', label: 'Localisation', type: 'location', required: true, full: true },
@@ -24,6 +25,7 @@ const SCHEMAS = {
     { key: 'content', label: 'Rapport', type: 'rich', full: true },
     { key: 'links', label: 'Interrogatoires / Auditions', type: 'links', linkTypes: ['audition', 'deposition'], full: true },
     { key: 'photos', label: 'Photos preuves', type: 'photos', full: true },
+    { key: 'folders', label: 'Dossiers de preuves (Photos / preuves)', type: 'folders', full: true },
   ], [
     { key: 'charges', label: 'Charges retenues', type: 'charges', full: true },
     { key: 'summary', label: 'Résumé court (apparaît dans le casier)', type: 'text', full: true },
@@ -38,6 +40,7 @@ const SCHEMAS = {
     { key: 'content', label: 'Exposé des faits', type: 'rich', full: true },
     { key: 'links', label: 'Documents liés', type: 'links', linkTypes: ['report', 'ticket', 'audition', 'deposition', 'complaint', 'warrant', 'medical'], full: true },
     { key: 'photos', label: 'Photos preuves', type: 'photos', full: true },
+    { key: 'folders', label: 'Dossiers de preuves (Photos / preuves)', type: 'folders', full: true },
   ]] },
   complaint: { steps: [[
     { key: 'title', label: 'Objet de la plainte', type: 'title', required: true, full: true },
@@ -46,6 +49,7 @@ const SCHEMAS = {
     { key: 'location', label: 'Lieu des faits', type: 'location', full: true },
     { key: 'content', label: 'Description des faits', type: 'rich', full: true },
     { key: 'photos', label: 'Pièces jointes', type: 'photos', full: true },
+    { key: 'folders', label: 'Dossiers de preuves (Photos / preuves)', type: 'folders', full: true },
   ]] },
   deposition: { steps: [[
     { key: 'title', label: 'Objet', type: 'title', required: true, full: true },
@@ -53,6 +57,7 @@ const SCHEMAS = {
     { key: 'location', label: 'Lieu', type: 'location' },
     { key: 'content', label: 'Déposition', type: 'rich', full: true },
     { key: 'photos', label: 'Pièces jointes', type: 'photos', full: true },
+    { key: 'folders', label: 'Dossiers de preuves (Photos / preuves)', type: 'folders', full: true },
   ]] },
   audition: { steps: [[
     { key: 'title', label: 'Objet de l’audition', type: 'title', required: true, full: true },
@@ -61,6 +66,7 @@ const SCHEMAS = {
     { key: 'lawyerName', label: 'Avocat présent', type: 'text' },
     { key: 'kind', label: 'Qualité', type: 'select', options: { suspect: 'Suspect', witness: 'Témoin', victim: 'Victime' } },
     { key: 'content', label: 'Retranscription', type: 'rich', full: true },
+    { key: 'folders', label: 'Dossiers de preuves (Photos / preuves)', type: 'folders', full: true },
   ]] },
   incident: { steps: [[
     { key: 'title', label: 'Intitulé', type: 'title', required: true, full: true },
@@ -68,6 +74,7 @@ const SCHEMAS = {
     { key: 'location', label: 'Lieu', type: 'location' },
     { key: 'content', label: 'Rapport d’incident', type: 'rich', full: true },
     { key: 'photos', label: 'Photos', type: 'photos', full: true },
+    { key: 'folders', label: 'Dossiers de preuves (Photos / preuves)', type: 'folders', full: true },
   ]] },
   operation: { steps: [[
     { key: 'title', label: 'Nom de l’opération', type: 'title', required: true, full: true },
@@ -77,6 +84,7 @@ const SCHEMAS = {
     { key: 'citizens', label: 'Citoyens impliqués', type: 'citizens', full: true },
     { key: 'content', label: 'Déroulé', type: 'rich', full: true },
     { key: 'photos', label: 'Photos', type: 'photos', full: true },
+    { key: 'folders', label: 'Dossiers de preuves (Photos / preuves)', type: 'folders', full: true },
   ]] },
   warrant: { steps: [[
     { key: 'kind', label: 'Type de mandat', type: 'select', options: WARRANT_KINDS, required: true },
@@ -85,6 +93,7 @@ const SCHEMAS = {
     { key: 'content', label: 'Justification', type: 'rich', full: true },
     { key: 'links', label: 'Éléments à l’appui', type: 'links', linkTypes: ['report', 'complaint', 'deposition', 'audition', 'investigation'], full: true },
     { key: 'photos', label: 'Preuves', type: 'photos', full: true },
+    { key: 'folders', label: 'Dossiers de preuves (Photos / preuves)', type: 'folders', full: true },
   ]] },
   bracelet: { autoTitle: (d) => `Bracelet ${d.code || ''}`.trim(), steps: [[
     { key: 'code', label: 'Numéro du bracelet', type: 'text', required: true },
@@ -101,6 +110,7 @@ const SCHEMAS = {
     { key: 'blood', label: 'Groupe sanguin', type: 'select', options: { '': '—', 'A+': 'A+', 'A-': 'A-', 'B+': 'B+', 'B-': 'B-', 'AB+': 'AB+', 'AB-': 'AB-', 'O+': 'O+', 'O-': 'O-' } },
     { key: 'content', label: 'Compte rendu', type: 'rich', full: true },
     { key: 'photos', label: 'Imagerie / photos', type: 'photos', full: true },
+    { key: 'folders', label: 'Dossiers de preuves (Photos / preuves)', type: 'folders', full: true },
   ]] },
   investigation: { steps: [[
     { key: 'title', label: 'Intitulé de l’enquête', type: 'title', required: true, full: true },
@@ -110,6 +120,7 @@ const SCHEMAS = {
     { key: 'content', label: 'Synthèse', type: 'rich', full: true },
     { key: 'links', label: 'Documents liés', type: 'links', linkTypes: LINKABLE, full: true },
     { key: 'photos', label: 'Photos', type: 'photos', full: true },
+    { key: 'folders', label: 'Dossiers de preuves (Photos / preuves)', type: 'folders', full: true },
   ]] },
   weapon: { autoTitle: (d) => `${d.model || 'Arme'} ${d.serial || ''}`.trim(), steps: [[
     { key: 'serial', label: 'Numéro de série', type: 'text', required: true },
@@ -117,6 +128,7 @@ const SCHEMAS = {
     { key: 'category', label: 'Catégorie', type: 'select', options: { pistol: 'Arme de poing', rifle: 'Fusil / carabine', smg: 'Pistolet-mitrailleur', shotgun: 'Fusil à pompe', hunting: 'Arme de chasse', other: 'Autre' } },
     { key: 'status', label: 'Statut', type: 'status', createOnly: true },
     { key: 'content', label: 'Remarques', type: 'rich', full: true },
+    { key: 'folders', label: 'Dossiers de preuves (Photos / preuves)', type: 'folders', full: true },
   ]] },
   clamp: { autoTitle: (d) => `Sabot ${d.plate || ''}`.trim(), steps: [[
     { key: 'plate', label: 'Plaque', type: 'plate', required: true },
@@ -125,6 +137,7 @@ const SCHEMAS = {
     { key: 'amount', label: 'Montant à régler ($)', type: 'number' },
     { key: 'content', label: 'Motif', type: 'rich', full: true },
     { key: 'photos', label: 'Photos', type: 'photos', full: true },
+    { key: 'folders', label: 'Dossiers de preuves (Photos / preuves)', type: 'folders', full: true },
   ]] },
   vehicle: { autoTitle: (d) => `Véhicule ${d.plate || ''}`.trim(), steps: [[
     { key: 'plate', label: 'Plaque', type: 'plate', required: true },
@@ -133,6 +146,7 @@ const SCHEMAS = {
     { key: 'location', label: 'Dernière localisation', type: 'location' },
     { key: 'content', label: 'Détails', type: 'rich', full: true },
     { key: 'photos', label: 'Photos', type: 'photos', full: true },
+    { key: 'folders', label: 'Dossiers de preuves (Photos / preuves)', type: 'folders', full: true },
   ]] },
 };
 
@@ -174,6 +188,7 @@ function openRecordForm(typeId, opts) {
     }
     fields.forEach((fd) => {
       if (fd.createOnly && rec) return;
+      if (fd.type === 'folders' && !can('evidence')) return;   // choix réservé à ceux qui ont accès aux preuves
       const f = document.createElement('div');
       f.className = `field ${fd.full ? 'full' : ''}`;
       f.innerHTML = `<span>${esc(fd.label)}${fd.required ? ' *' : ''}</span><div class="ctl"></div>`;
@@ -224,6 +239,9 @@ function openRecordForm(typeId, opts) {
           break;
         case 'photos':
           ctrls[fd.key] = PhotoField(ctl, val || []);
+          break;
+        case 'folders':
+          ctrls[fd.key] = FolderPicker(ctl, rec ? rec.folders : []);
           break;
         case 'charges':
           ctrls.charges = ChargesPicker(ctl, rec ? rec.charges : []);
@@ -337,7 +355,7 @@ async function openRecord(id, onChange) {
   const spec = MDT.types[rec.type] || {};
   const schema = SCHEMAS[rec.type] || { steps: [[]] };
   const d = rec.data || {};
-  const fields = schema.steps.flat().filter((fd) => !['title', 'rich', 'photos', 'charges', 'officers', 'lawyer', 'invited', 'citizens', 'links', 'status'].includes(fd.type) && fd.key !== 'applyFine');
+  const fields = schema.steps.flat().filter((fd) => !['title', 'rich', 'photos', 'folders', 'charges', 'officers', 'lawyer', 'invited', 'citizens', 'links', 'status'].includes(fd.type) && fd.key !== 'applyFine');
   const roleLabel = { officer: 'Agent', lawyer: 'Avocat', invited: 'Invité' };
   const isWarrant = rec.type === 'warrant';
   const totalFine = rec.charges.reduce((a, c) => a + Number(c.fine) * Number(c.qty || 1), 0);
@@ -371,6 +389,8 @@ async function openRecord(id, onChange) {
     ${rec.citizens && rec.citizens.length ? `<div class="block"><h4>Citoyens concernés</h4><div class="chips">${rec.citizens.map((c) => `<a class="chip link" data-citizen="${c.id}">${esc(c.name)}</a>`).join('')}</div></div>` : ''}
     ${spec.content ? `<div class="block"><h4>${esc((schema.steps.flat().find((f) => f.type === 'rich') || {}).label || 'Contenu')}</h4>${richView(rec.content)}</div>` : ''}
     ${d.photos && d.photos.length ? `<div class="block"><h4>Photos</h4><div class="thumbs">${d.photos.map((pid) => `<div class="thumb">${imgTag(pid)}</div>`).join('')}</div></div>` : ''}
+    ${rec.folders && rec.folders.length ? `<div class="block"><h4>Dossiers de preuves</h4>${rec.folders.map((f, fi) => `<div class="folder-block"><div class="folder-title">${icon('camera')} <b>${esc(f.title)}</b> <span class="muted">${f.photos.length} photo(s)</span></div>
+      ${f.photos.length ? `<div class="thumbs">${f.photos.map((ph, i) => `<div class="thumb fthumb" data-f="${fi}" data-i="${i}" title="${esc([ph.tags.join(', '), ph.caption].filter(Boolean).join(' — '))}">${imgTag(ph.imageId)}</div>`).join('')}</div>` : '<span class="muted">Dossier vide.</span>'}</div>`).join('')}</div>` : ''}
     ${rec.links.length ? `<div class="block"><h4>Documents liés</h4><div class="link-list">${rec.links.map((l) => `<button class="link-row" data-open="${l.id}"><b>${esc(l.ref || '')}</b><span>${esc(l.title || '')}</span><span class="muted">${esc(typeLabel(l.type))} · ${fmtDate(l.createdAt)}</span></button>`).join('')}</div></div>` : ''}
     ${spec.notes ? '<div class="block notes"><h4>Suivi du dossier</h4><div class="note-form"></div><div class="note-list"></div></div>' : ''}`;
   const m = openModal({ title: esc(spec.label || 'Document'), size: 'lg', body: html, footer: false });
@@ -379,7 +399,8 @@ async function openRecord(id, onChange) {
 
   $$('[data-citizen]', el).forEach((a) => a.onclick = () => { closeAllModals(); navigate('citizen', { id: Number(a.dataset.citizen) }); });
   $$('[data-open]', el).forEach((b) => b.onclick = () => openRecord(Number(b.dataset.open)));
-  if (d.photos && d.photos.length) $$('.thumb img', el).forEach((img, i) => img.onclick = () => lightbox(d.photos, i));
+  if (d.photos && d.photos.length) $$('.thumb:not(.fthumb) img', el).forEach((img, i) => img.onclick = () => lightbox(d.photos, i));
+  $$('.fthumb', el).forEach((t) => t.onclick = () => lightbox(rec.folders[Number(t.dataset.f)].photos.map((ph) => ph.imageId), Number(t.dataset.i)));
 
   // Actions
   const actions = $('.rec-actions', el);
