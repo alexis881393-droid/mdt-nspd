@@ -6,6 +6,7 @@
 'use strict';
 
 const MDT = require('../lib/core');
+const db = require('../lib/db');
 const acc = require('../lib/accounts');
 const Public = require('../lib/handlers/auth');
 require('../lib/handlers/records');
@@ -55,6 +56,6 @@ module.exports = async (req, res) => {
     res.status(200).json(result || { ok: false });
   } catch (e) {
     console.error(`[mdt] ${name} :`, e);
-    res.status(200).json({ ok: false, error: 'Erreur serveur.' });
+    res.status(200).json({ ok: false, error: db.describeError(e) || 'Erreur serveur.' });
   }
 };
