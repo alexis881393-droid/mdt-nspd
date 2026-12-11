@@ -118,7 +118,7 @@ Pages.admin = async (main, args) => {
 
   /* ------------------------------ Services ------------------------------ */
   if (tab === 'services') {
-    body.innerHTML = `<div class="toolbar"><p class="muted">Services = employeurs (LSPD, BCSO, EMS, cabinets d’avocats…). Les services de type « Police » apparaissent comme postes de police dans les rapports ; le nom du service choisit aussi l’en-tête des documents générés (LSPD, BCSO…).</p><div class="grow"></div>
+    body.innerHTML = `<div class="toolbar"><p class="muted">Services = employeurs (NSPD, DOJ, cabinets d’avocats…). Les services de type « Police » apparaissent comme postes de police dans les rapports ; le nom du service choisit aussi l’en-tête des documents générés (NSPD, DOJ…).</p><div class="grow"></div>
       <button class="btn primary add">${icon('plus')}Nouveau service</button></div>
       <table class="table hover"><thead><tr><th>Identifiant</th><th>Nom</th><th>Type</th><th>Comptes</th></tr></thead><tbody>
       ${r.services.map((s) => `<tr data-job="${esc(s.job)}"><td>${esc(s.job)}</td><td><b>${esc(s.label)}</b></td><td>${esc(r.kinds[s.kind] || s.kind)}</td><td>${r.users.filter((u) => u.job === s.job).length}</td></tr>`).join('')}</tbody></table>`;
@@ -132,8 +132,8 @@ Pages.admin = async (main, args) => {
     openModal({
       title: isNew ? 'Nouveau service' : `Service : ${esc(s.label)}`, size: 'md', backdropClose: false,
       body: `<div class="form-grid">
-        <label class="field"><span>Identifiant * (minuscules, sans espace)</span><input class="input" id="s-j" value="${esc(s.job || '')}" placeholder="ex. lspd"></label>
-        <label class="field"><span>Nom *</span><input class="input" id="s-l" value="${esc(s.label || '')}" placeholder="ex. LSPD"></label>
+        <label class="field"><span>Identifiant * (minuscules, sans espace)</span><input class="input" id="s-j" value="${esc(s.job || '')}" placeholder="ex. nspd"></label>
+        <label class="field"><span>Nom *</span><input class="input" id="s-l" value="${esc(s.label || '')}" placeholder="ex. NSPD"></label>
         <label class="field"><span>Type</span><select class="input" id="s-k">${Object.entries(r.kinds).map(([k, l]) => `<option value="${k}" ${s.kind === k ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>
         <label class="field"><span>Ordre</span><input class="input" id="s-s" type="number" min="0" value="${s.sort || 0}"></label></div>`,
       buttons: [

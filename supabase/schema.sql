@@ -6,7 +6,7 @@
 -- =====================================================================
 
 -- --------------------------- Organisation ---------------------------
--- Services (ex-jobs ESX) : LSPD, BCSO, EMS, Gouvernement, cabinets d'avocats…
+-- Services (ex-jobs ESX) : NSPD, DOJ, cabinets d'avocats…
 --   kind = police | ems | gov | ext  (les services « police » sont les postes de police)
 create table if not exists mdt_services (
   job text primary key,
@@ -252,11 +252,9 @@ on conflict (id) do nothing;
 
 -- ------------------------------ Données de départ ------------------------------
 insert into mdt_services (job, label, kind, sort) values
-  ('lspd', 'LSPD', 'police', 1),
-  ('bcso', 'BCSO', 'police', 2),
-  ('ems', 'EMS', 'ems', 3),
-  ('gouv', 'Gouvernement', 'gov', 4),
-  ('avocats', 'Cabinet d’avocats', 'ext', 5)
+  ('nspd', 'NSPD', 'police', 1),
+  ('doj', 'DOJ', 'gov', 2),
+  ('avocats', 'Cabinet d’avocats', 'ext', 3)
 on conflict (job) do nothing;
 
 insert into mdt_grades (name, role, level, perms, sort)
