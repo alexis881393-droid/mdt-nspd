@@ -191,7 +191,6 @@ function openCitizenForm(citizen, onSaved) {
         <label class="field"><span>Date de naissance</span><input class="input" data-k="dob" value="${esc(c.dob || '')}" placeholder="AAAA-MM-JJ"></label>
         <label class="field"><span>Sexe</span><select class="input" data-k="sex">${[['', '—'], ['m', 'Homme'], ['f', 'Femme']].map(([k, l]) => `<option value="${k}" ${String(c.sex || '').toLowerCase() === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
         <label class="field"><span>Téléphone</span><input class="input" data-k="phone" value="${esc(c.phone || '')}"></label>
-        <label class="field"><span>E-mail</span><input class="input" data-k="email" value="${esc(c.email || '')}"></label>
         <label class="field"><span>Poids (kg)</span><input class="input" type="number" data-k="weight" value="${esc(c.weight || '')}"></label>
         <label class="field"><span>Taille (cm)</span><input class="input" type="number" data-k="height" value="${esc(c.height || '')}"></label>
         <label class="field"><span>Ethnie</span><select class="input" data-k="ethnicity"><option value="">—</option>${eth.map((e) => `<option ${c.ethnicity === e ? 'selected' : ''}>${esc(e)}</option>`).join('')}</select></label>
@@ -249,7 +248,7 @@ Pages.citizen = async (main, args) => {
     <div class="citizen-head card">
       <div class="avatar xl">${c.photo ? imgTag(c.photo) : icon('user')}</div>
       <div class="ch-main">
-        <h2>${esc(c.name)} ${c.email ? `<span class="muted">&lt;${esc(c.email)}&gt;</span>` : ''}</h2>
+        <h2>${esc(c.name)}</h2>
         <div class="ch-sub"><span>${icon('calendar')} ${esc(fmtDobLong(c.dob))}</span><span>📞 ${esc(c.phone || '—')}</span><span class="muted">Recensé(e) le ${esc(fmtDate(c.createdAt))}${c.createdByName ? ` par ${esc(c.createdByName)}` : ''}</span></div>
         ${c.wanted ? `<div class="callout red">${icon('alert')} RECHERCHÉ(E)${c.wantedReason ? ` — ${esc(c.wantedReason)}` : ''}</div>` : ''}
         ${c.missing ? `<div class="callout amber">${icon('alert')} Signalé(e) disparu(e) depuis le ${esc(fmtDate(c.missingAt))}</div>` : ''}
