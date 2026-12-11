@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>MDT</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232f6bff'/%3E%3Cpath d='M12 4l6 2.3v4.6c0 3.8-2.6 6.1-6 6.9-3.4-.8-6-3.1-6-6.9V6.3z' fill='none' stroke='white' stroke-width='1.6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="login" hidden>
+    <form class="login-card" autocomplete="on">
+      <div class="brand-logo big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <h1>MDT</h1>
+      <p class="muted">Terminal des services publics — connexion</p>
+      <label class="field"><span>Adresse e-mail</span><input class="input" type="email" name="email" autocomplete="username" required></label>
+      <label class="field"><span>Mot de passe</span><input class="input" type="password" name="password" autocomplete="current-password" required></label>
+      <div class="login-error txt-red small"></div>
+      <button class="btn primary" type="submit">Se connecter</button>
+      <p class="muted small">Pas de compte ? Demandez-le à un administrateur du MDT.</p>
+    </form>
+  </div>
+  <div id="app" hidden>
+    <aside id="sidebar">
+      <div class="brand">
+        <div class="brand-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <div><b>MDT</b><span id="brand-sub"></span></div>
+      </div>
+      <nav id="nav"></nav>
+      <div class="me">
+        <div class="me-info"><b id="me-name"></b><span id="me-sub"></span></div>
+        <button class="icon-btn" id="btn-profile" title="Mon profil"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button>
+        <button class="icon-btn" id="btn-logout" title="Se déconnecter"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l-5-5 5-5M5 12h11"/></svg></button>
+      </div>
+    </aside>
+    <section id="content">
+      <header id="topbar">
+        <button class="icon-btn" id="btn-menu" title="Menu"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <button class="icon-btn" id="btn-back" title="Retour"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <h1 id="page-title"></h1>
+      </header>
+      <main id="main"></main>
+    </section>
+  </div>
+  <div id="toasts"></div>
+  <script src="js/core.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/records.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/reader.js"></script>
+  <script src="js/docs.js"></script>
+  <script src="js/tools.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

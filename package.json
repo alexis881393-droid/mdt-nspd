@@ -1,0 +1,15 @@
+{
+  "name": "mdt-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MDT (police, EMS, DOJ, ARE, avocats) — version site web pour Vercel + Supabase",
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  }
+}
