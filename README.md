@@ -6,7 +6,7 @@ Portage du MDT FiveM `lxo_mdt` en site internet. Les fonctions du MDT sont conse
 
 | En jeu (FiveM) | Sur le site |
 |---|---|
-| Joueur ESX + job | Compte (e-mail + mot de passe, Supabase Auth) avec un **service** et un **grade** |
+| Joueur ESX + job | Compte stocké dans la table `mdt_users` (numéro de téléphone RP + mot de passe, aucun e-mail, pas de Supabase Auth) avec un **service** et un **grade** |
 | Permissions de la tablette lxo_police / lxo_government | **Administration → Grades & permissions** |
 | Divisions lxo_police | **Administration → Pôles** |
 | Entreprises externes (avocats…) | Grade de rôle « Externe » avec les permissions *Externe : …* |
@@ -23,9 +23,7 @@ Quelques fonctions dépendent du jeu et n’ont pas d’équivalent sur le site 
 ### 1. Supabase
 1. Créez un projet sur https://supabase.com.
 2. Ouvrez **SQL Editor**, collez le contenu de `supabase/schema.sql`, puis cliquez **Run**. Le script crée les tables, le bucket de stockage, les services, les grades et le code pénal de départ.
-3. Ouvrez **Authentication → Sign In / Providers**. Désactivez **Allow new users to sign up** : seuls les administrateurs du MDT créent les comptes.
-4. Ouvrez **Authentication → Users → Add user** et créez votre compte (e-mail + mot de passe, cochez *Auto Confirm User*).
-5. Notez ces valeurs :
+3. Notez ces valeurs :
    - **Project Settings → API Keys** : `Project URL`, la clé publique (`anon` ou `sb_publishable_…`) et la clé secrète (`service_role` ou `sb_secret_…`).
    - **Connect → Transaction pooler** (port 6543) : la chaîne de connexion. Remplacez `[YOUR-PASSWORD]` par le mot de passe de la base.
 
@@ -36,19 +34,18 @@ Quelques fonctions dépendent du jeu et n’ont pas d’équivalent sur le site 
 | Variable | Valeur |
 |---|---|
 | `SUPABASE_URL` | Project URL |
-| `SUPABASE_ANON_KEY` | clé `anon` |
 | `SUPABASE_SERVICE_ROLE_KEY` | clé `service_role` (secrète) |
 | `SUPABASE_DB_URL` | chaîne du Transaction pooler, avec le mot de passe |
-| `MDT_ADMIN_EMAILS` | votre e-mail (premier administrateur) |
 | `MDT_TIMEZONE` | facultatif, `Europe/Paris` par défaut |
 
 3. Cliquez **Deploy**. Si vous ajoutez les variables après le premier déploiement, faites **Redeploy**.
 
 ### 3. Premier lancement
-1. Ouvrez le site et connectez-vous avec le compte créé dans Supabase. Comme son e-mail figure dans `MDT_ADMIN_EMAILS`, il devient automatiquement administrateur avec le grade de police le plus élevé.
+1. Ouvrez le site. Tant qu’aucun compte n’existe, le premier numéro de téléphone RP et mot de passe saisis (6 caractères minimum) créent le compte administrateur, avec le grade de police le plus élevé. Faites-le dès la mise en ligne.
 2. Dans **Administration**, renseignez votre nom et votre matricule, puis créez les comptes des autres membres (police, EMS, DOJ, ARE, avocats) en choisissant leur service et leur grade.
 
 ## Sécurité
+- Les comptes sont uniquement dans la table `mdt_users` (aucun compte Supabase Auth, aucun e-mail). Les mots de passe y sont hachés (scrypt) ; les sessions sont dans `mdt_sessions` (30 jours).
 - La clé `service_role` et le mot de passe de la base restent sur le serveur Vercel ; ne les mettez jamais dans le dossier `public/`.
 - Les tables ont la RLS activée sans politique : l’API publique Supabase ne peut ni les lire ni les écrire. Seule la fonction `api/call.js` y accède, et elle contrôle les droits sur chaque action, comme le serveur Lua d’origine.
 - Les fichiers sont dans un bucket privé ; ils ne s’affichent que par des liens signés temporaires.

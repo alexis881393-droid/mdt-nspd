@@ -1,12 +1,12 @@
 // =====================================================================
 // Point d'entrée unique de l'API (fonction Vercel) : POST /api/call
-//   { name, payload }  +  en-tête Authorization: Bearer <jeton Supabase>
+//   { name, payload }  +  en-tête Authorization: Bearer <jeton de session MDT>
 // Équivalent de l'événement lxo_mdt:req du MDT FiveM.
 // =====================================================================
 'use strict';
 
 const MDT = require('../lib/core');
-const supa = require('../lib/supa');
+const acc = require('../lib/accounts');
 const Public = require('../lib/handlers/auth');
 require('../lib/handlers/records');
 require('../lib/handlers/citizens');
@@ -45,12 +45,12 @@ module.exports = async (req, res) => {
       return;
     }
     const token = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '');
-    const user = token ? await supa.getUser(token) : null;
+    const user = token ? await acc.userFromToken(token) : null;
     if (!user) { res.status(401).json({ ok: false, auth: false, error: 'Session expirée, reconnectez-vous.' }); return; }
     const handler = MDT.handlers[name];
     if (!handler) { res.status(200).json({ ok: false, error: 'Action inconnue.' }); return; }
     if (tooMany(user.id, name)) { res.status(200).json({ ok: false, error: 'Patientez.' }); return; }
-    const ctx = { user, raw: await MDT.buildProfile(user) };
+    const ctx = { user, token, raw: await MDT.buildProfile(user) };
     const result = await handler(ctx, payload);
     res.status(200).json(result || { ok: false });
   } catch (e) {

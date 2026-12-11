@@ -23,10 +23,10 @@ Pages.admin = async (main, args) => {
   if (tab === 'users') {
     const render = (q) => {
       const f = (q || '').toLowerCase();
-      const list = r.users.filter((u) => !f || `${u.firstname} ${u.lastname} ${u.email || ''} ${u.matricule || ''}`.toLowerCase().includes(f));
-      $('.admin-list', body).innerHTML = list.length ? `<table class="table hover"><thead><tr><th></th><th>Matricule</th><th>Nom</th><th>E-mail</th><th>Service</th><th>Grade</th><th>Pôle</th><th>Statut</th></tr></thead><tbody>
+      const list = r.users.filter((u) => !f || `${u.firstname} ${u.lastname} ${u.phone || ''} ${u.matricule || ''}`.toLowerCase().includes(f));
+      $('.admin-list', body).innerHTML = list.length ? `<table class="table hover"><thead><tr><th></th><th>Matricule</th><th>Nom</th><th>Téléphone</th><th>Service</th><th>Grade</th><th>Pôle</th><th>Statut</th></tr></thead><tbody>
         ${list.map((u) => `<tr data-id="${esc(u.id)}"><td>${dot(u.last_seen && Date.now() / 1000 - u.last_seen < 300, 'green')}</td><td>${esc(u.matricule || '—')}</td>
-          <td><b>${esc(`${u.firstname} ${u.lastname}`)}</b>${u.is_admin ? ' <span class="badge blue">Admin</span>' : ''}</td><td>${esc(u.email || '')}</td>
+          <td><b>${esc(`${u.firstname} ${u.lastname}`)}</b>${u.is_admin ? ' <span class="badge blue">Admin</span>' : ''}</td><td>${esc(u.phone || '')}</td>
           <td>${esc(serviceName(u.job))}</td><td>${esc(gradeName(u.grade_id))}</td><td>${esc(divisionName(u.division_id))}</td>
           <td>${u.active ? '<span class="badge green">Actif</span>' : '<span class="badge grey">Désactivé</span>'}</td></tr>`).join('')}</tbody></table>`
         : '<div class="empty">Aucun compte.</div>';
@@ -34,7 +34,7 @@ Pages.admin = async (main, args) => {
     };
     body.innerHTML = `<div class="toolbar"><div class="search-box">${icon('search')}<input class="input" placeholder="Rechercher un compte…"></div><div class="grow"></div>
       <button class="btn primary add">${icon('plus')}Créer un compte</button></div><div class="admin-list"></div>
-      <p class="muted small">Chaque personne se connecte avec son e-mail et son mot de passe. Le grade donne le rôle (Police, EMS, DOJ, ARE, Externe) et les droits.</p>`;
+      <p class="muted small">Chaque personne se connecte avec son numéro de téléphone RP et son mot de passe. Le grade donne le rôle (Police, EMS, DOJ, ARE, Externe) et les droits.</p>`;
     $('.search-box input', body).addEventListener('input', debounce((e) => render(e.target.value), 150));
     $('.add', body).onclick = () => editUser(null);
     render('');
@@ -48,10 +48,9 @@ Pages.admin = async (main, args) => {
       body: `<div class="form-grid">
         <label class="field"><span>Prénom *</span><input class="input" id="u-fn" value="${esc(u.firstname || '')}"></label>
         <label class="field"><span>Nom *</span><input class="input" id="u-ln" value="${esc(u.lastname || '')}"></label>
-        <label class="field"><span>E-mail *</span><input class="input" id="u-em" type="email" value="${esc(u.email || '')}" autocomplete="off"></label>
+        <label class="field"><span>Téléphone RP * (identifiant)</span><input class="input" id="u-ph" type="tel" value="${esc(u.phone || '')}" autocomplete="off"></label>
         <label class="field"><span>${isNew ? 'Mot de passe *' : 'Nouveau mot de passe (laisser vide)'}</span><input class="input" id="u-pw" type="password" autocomplete="new-password"></label>
         <label class="field"><span>Matricule</span><input class="input" id="u-mat" value="${esc(u.matricule || '')}" placeholder="ex. 1-ADAM-12"></label>
-        <label class="field"><span>Téléphone</span><input class="input" id="u-ph" value="${esc(u.phone || '')}"></label>
         <label class="field"><span>Service</span><select class="input" id="u-job">${opts(r.services, u.job, 'job', 'label')}</select></label>
         <label class="field"><span>Grade</span><select class="input" id="u-gr">${opts(r.grades.map((g) => ({ id: g.id, label: `${g.name} (${r.roles[g.role] || g.role})` })), u.grade_id, 'id', 'label')}</select></label>
         <label class="field"><span>Pôle / spécialité</span><select class="input" id="u-div">${opts(r.divisions, u.division_id, 'id', 'name')}</select></label>
@@ -69,7 +68,7 @@ Pages.admin = async (main, args) => {
           const v = (s) => $(s, mm.el).value;
           mm.busy(true);
           const res = await apiOk('admin:userSave', {
-            id: u.id, firstname: v('#u-fn'), lastname: v('#u-ln'), email: v('#u-em'), password: v('#u-pw'), matricule: v('#u-mat'), phone: v('#u-ph'),
+            id: u.id, firstname: v('#u-fn'), lastname: v('#u-ln'), password: v('#u-pw'), matricule: v('#u-mat'), phone: v('#u-ph'),
             job: v('#u-job'), gradeId: v('#u-gr') ? Number(v('#u-gr')) : null, divisionId: v('#u-div') ? Number(v('#u-div')) : null,
             active: $('#u-act', mm.el).checked, isAdmin: $('#u-adm', mm.el).checked,
           }, isNew ? 'Compte créé.' : 'Compte modifié.');

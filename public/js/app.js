@@ -110,7 +110,7 @@ function showProfile() {
     title: 'Mon profil MDT', size: 'md', footer: false,
     body: `<div class="kv-grid"><div class="kv"><span>Nom</span><b>${esc(me.name)}</b></div><div class="kv"><span>Matricule</span><b>${esc(me.matricule || '—')}</b></div>
       <div class="kv"><span>Service</span><b>${esc(me.jobLabel || '—')}</b></div><div class="kv"><span>Grade</span><b>${esc(me.gradeLabel || '—')}</b></div>
-      <div class="kv"><span>E-mail</span><b>${esc(me.email || '—')}</b></div><div class="kv"><span>Pôle</span><b>${esc(me.division || '—')}</b></div></div>
+      <div class="kv"><span>Téléphone</span><b>${esc(me.phone || '—')}</b></div><div class="kv"><span>Pôle</span><b>${esc(me.division || '—')}</b></div></div>
       <h4>Changer mon mot de passe</h4>
       <div class="row"><input class="input" type="password" id="pw-new" placeholder="Nouveau mot de passe (6 caractères min.)" autocomplete="new-password"><button class="btn primary sm" id="pw-save">Enregistrer</button></div>
       <h4>Droits actifs (${caps.length})</h4><div class="chips">${caps.map((c) => `<span class="chip">${esc(c)}</span>`).join('')}</div>
@@ -140,7 +140,7 @@ function showLogin(message) {
     btn.disabled = true;
     $('.login-error', box).textContent = '';
     let r;
-    try { r = await rawCall('auth:login', { email: form.email.value.trim(), password: form.password.value }); } catch (err) { r = { ok: false, error: 'Connexion impossible.' }; }
+    try { r = await rawCall('auth:login', { phone: form.phone.value.trim(), password: form.password.value }); } catch (err) { r = { ok: false, error: 'Connexion impossible.' }; }
     btn.disabled = false;
     if (!r || !r.ok) { $('.login-error', box).textContent = (r && r.error) || 'Connexion impossible.'; return; }
     Session.set(r.session);
@@ -148,7 +148,7 @@ function showLogin(message) {
     box.hidden = true;
     boot();
   };
-  setTimeout(() => (form.email.value ? form.password : form.email).focus(), 50);
+  setTimeout(() => (form.phone.value ? form.password : form.phone).focus(), 50);
 }
 window.showLogin = showLogin;
 

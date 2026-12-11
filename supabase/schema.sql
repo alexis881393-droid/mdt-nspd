@@ -35,14 +35,15 @@ create table if not exists mdt_divisions (
   radio_freq text
 );
 
--- Comptes du MDT (1 ligne par utilisateur Supabase Auth)
+-- Comptes du MDT : uniquement dans cette table (pas de Supabase Auth, pas d'e-mail).
+-- Connexion avec le numéro de téléphone RP + mot de passe (haché).
 create table if not exists mdt_users (
-  id uuid primary key references auth.users (id) on delete cascade,
-  email text,
+  id uuid primary key default gen_random_uuid(),
   firstname text not null default '',
   lastname text not null default '',
   matricule text,
   phone text,
+  password_hash text,
   job text references mdt_services (job) on update cascade on delete set null,
   grade_id int references mdt_grades (id) on delete set null,
   division_id int references mdt_divisions (id) on delete set null,
@@ -51,6 +52,22 @@ create table if not exists mdt_users (
   last_seen bigint,
   created_at bigint not null default extract(epoch from now())::bigint
 );
+-- Mise à niveau d'une base créée avec l'ancienne version (comptes Supabase Auth)
+alter table mdt_users drop constraint if exists mdt_users_id_fkey;
+alter table mdt_users alter column id set default gen_random_uuid();
+alter table mdt_users add column if not exists password_hash text;
+alter table mdt_users drop column if exists email;
+create unique index if not exists idx_mdt_users_phone on mdt_users (lower(regexp_replace(coalesce(phone, ''), '[^0-9a-zA-Z]', '', 'g')))
+  where phone is not null and phone <> '';
+
+-- Sessions de connexion (jeton aléatoire, 30 jours)
+create table if not exists mdt_sessions (
+  token text primary key,
+  user_id uuid not null references mdt_users (id) on delete cascade,
+  expires_at bigint not null,
+  created_at bigint not null
+);
+create index if not exists idx_mdt_sessions_user on mdt_sessions (user_id);
 
 -- ------------------------------ Citoyens ------------------------------
 create table if not exists mdt_citizens (
@@ -219,7 +236,7 @@ do $$
 declare t text;
 begin
   foreach t in array array[
-    'mdt_services','mdt_grades','mdt_divisions','mdt_users','mdt_citizens','mdt_records','mdt_record_citizens',
+    'mdt_services','mdt_grades','mdt_divisions','mdt_users','mdt_sessions','mdt_citizens','mdt_records','mdt_record_citizens',
     'mdt_record_links','mdt_members','mdt_charges','mdt_notes','mdt_images','mdt_photo_folders','mdt_photos',
     'mdt_penal_categories','mdt_penal_charges','mdt_events','mdt_notepads','mdt_sanctions','mdt_documents',
     'mdt_doc_files','mdt_flagged_plates','mdt_notifications','mdt_logs'

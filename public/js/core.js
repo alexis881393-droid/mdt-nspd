@@ -291,6 +291,9 @@ function statusBadge(group, status) {
 }
 function dot(on, onColor) { return `<span class="dot ${on ? (onColor || 'green') : 'red'}"></span>`; }
 function logout() {
+  const s = Session.get();
   Session.clear();
-  location.reload();
+  const done = () => location.reload();
+  if (!s || !s.access_token) { done(); return; }
+  Promise.race([rawCall('auth:logout', { token: s.access_token }), new Promise((r) => setTimeout(r, 1500))]).catch(() => {}).then(done);
 }
